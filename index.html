@@ -2,123 +2,187 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Painel de Calculadoras</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Cálculos Financeiros</title>
     <style>
+        :root {
+            --primary: #059669;
+            --primary-hover: #047857;
+            --primary-light: #ecfdf5;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
 
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif; 
-            background-color: #f8fafc; 
-            color: #0f172a; 
+            background-color: var(--bg-page); 
+            color: var(--text-main); 
             margin: 0;
-            padding: 40px 20px;
+            padding: 60px 20px;
             display: flex;
             flex-direction: column;
             align-items: center; 
             min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 540px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         h1 {
-            color: #065f46; 
+            color: var(--text-main); 
             font-size: 2.2rem;
             font-weight: 800;
-            margin-bottom: 8px;
+            margin: 0 0 8px 0;
             text-align: center;
+            letter-spacing: -0.025em;
         }
 
         p.subtitulo {
-            color: #000000;
+            color: var(--text-muted);
             font-size: 1rem;
-            margin-top: 0;
-            margin-bottom: 30px;
+            margin: 0 0 32px 0;
             text-align: center;
         }
 
         .menu-navegacao {
             display: flex;
-            background-color: #f1f5f9; 
+            background-color: #ffffff; 
             padding: 6px;
-            border-radius: 30px;
-            gap: 4px;
-            margin-bottom: 35px;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            border-radius: 40px;
+            gap: 6px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            width: 100%;
+            box-sizing: border-box;
         }
 
         .btn-menu {
+            flex: 1;
             background-color: transparent;
-            color: #000000;
-            padding: 10px 24px;
+            color: var(--text-muted);
+            padding: 12px 16px;
             border: none;
-            border-radius: 24px;
-            font-size: 0.95rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-menu svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
         }
 
         .btn-menu:hover {
-            color: #047857;
+            color: var(--primary);
+            background-color: var(--primary-light);
         }
 
         .btn-menu.ativo {
-            background-color: #ffffff;
-            color: #065f46;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
         }
 
         .calc-box {
             display: none; 
-            background-color: #065f46; 
-            border: 1px solid #ffffff;
-            border-radius: 16px; 
-            padding: 35px;
+            background-color: var(--bg-card); 
+            border: 1px solid var(--border);
+            border-radius: var(--radius); 
+            padding: 40px;
             width: 100%;
-            max-width: 480px; 
             box-sizing: border-box;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+            box-shadow: var(--shadow);
+        }
+
+        .titulo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
         }
 
         .calc-box h2 {
-            color: #ffffff; 
+            color: var(--text-main); 
             font-size: 1.4rem;
             font-weight: 700;
-            margin-top: 0;
-            margin-bottom: 25px;
-            border-bottom: 1px solid #f1f5f9;
-            padding-bottom: 15px;
+            margin: 0;
+            letter-spacing: -0.02em;
         }
 
+        .btn-ajuda {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+
+        .btn-ajuda:hover {
+            background-color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
 
         label {
             display: block;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             margin-bottom: 8px;
-            color: #ffffff;
+            color: var(--text-main);
         }
 
         input[type="number"], select {
             width: 100%;
             padding: 12px 16px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--border);
             border-radius: 8px;
             box-sizing: border-box; 
             font-size: 1rem;
-            margin-bottom: 20px; 
-            background-color: #f8fafc;
-            color: #0f172a;
+            background-color: #ffffff;
+            color: var(--text-main);
             transition: all 0.2s ease;
         }
 
         input[type="number"]:focus, select:focus {
-            border-color: #10b981; 
-            background-color: #ffffff;
-            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
             outline: none;
         }
 
         .btn-acao {
             width: 100%;
-            background-color: #059669; 
+            background-color: var(--primary); 
             color: #ffffff;
             padding: 14px;
             border: none;
@@ -127,122 +191,281 @@
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+            margin-top: 8px;
         } 
 
         .btn-acao:hover {
-            background-color: #047857;
-            box-shadow: 0 6px 16px rgba(4, 120, 87, 0.3);
-            transform: translateY(-1px);
-        }
-
-        .btn-acao:active {
-            transform: translateY(1px);
+            background-color: var(--primary-hover);
         }
 
         .box-resultado {
-            margin-top: 25px;
-            padding: 20px;
-            background-color: #f0fdf4; 
+            margin-top: 30px;
+            padding: 24px;
+            background-color: var(--primary-light); 
             border-radius: 8px;
-            border-left: 4px solid #10b981; 
-            color: #14532d;
-            animation: surgir 0.3s ease;
+            color: #065f46;
+            animation: surgir 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .box-resultado h3 {
-            margin-top: 0;
-            margin-bottom: 10px;
+            margin: 0 0 16px 0;
             font-size: 1.1rem;
-            color: #065f46;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(5, 150, 105, 0.2);
+            padding-bottom: 8px;
         }
 
         .box-resultado p {
-            margin: 6px 0;
+            margin: 10px 0;
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .box-resultado p span.valor {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* MODAL POP-UP STYLE */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            animation: surgir 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: var(--text-main);
+        }
+
+        .btn-fechar {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .btn-fechar:hover {
+            color: var(--text-main);
+        }
+
+        .modal-body h4 {
+            margin: 20px 0 8px 0;
+            color: var(--primary-hover);
             font-size: 1rem;
         }
 
+        .modal-body p {
+            margin: 0 0 12px 0;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .alerta-modal {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            border-radius: 6px;
+            margin-top: 24px;
+        }
+
+        .alerta-modal h5 {
+            margin: 0 0 6px 0;
+            color: #991b1b;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .alerta-modal p {
+            margin: 0;
+            color: #991b1b;
+            font-size: 0.85rem;
+        }
+
         @keyframes surgir {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: scale(0.98) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
     </style>
 </head>
 <body>
 
-    <h1>Cálculo de Parcelas e Contratos</h1>
-    <p class="subtitulo">Selecione uma ferramenta abaixo para abrir o simulador correspondente.</p>
+    <div class="container">
+        <h1>Cálculos e Contratos</h1>
+        <p class="subtitulo">Gerencie simulações financeiras e rescisões contratuais em um só lugar.</p>
 
-    <div class="menu-navegacao">
-        <button class="btn-menu" onclick="abrirCalculadora('calc_financeira', this)"> Cartão</button>
-        <button class="btn-menu" onclick="abrirCalculadora('calc_basica', this)"> Dívida Simples</button>
-        <button class="btn-menu" onclick="abrirCalculadora('calc_multa', this)"> Cancelamento</button>
-    </div>
-
-    <section id="calc_financeira" class="calc-box">
-        <h2>Calculadora Financeira (Cartão)</h2>
-        
-        <label for="fin_valor">Valor inicial (R$):</label>
-        <input type="number" id="fin_valor" step="0.01" placeholder="0,00">
-
-        <label for="fin_parcelas">Número de parcelas desejadas:</label>
-        <input type="number" id="fin_parcelas" placeholder="Ex: 10">
-
-        <button class="btn-acao" onclick="calcularFinanceiro()">Simular Cartão</button>
-        
-        <div id="fin_resultado"></div>
-    </section>
-
-    <section id="calc_basica" class="calc-box">
-        <h2>Calculadora Básica (Dívida)</h2>
-
-        <label for="bas_divida">Valor da dívida (R$):</label>
-        <input type="number" id="bas_divida" step="0.01" placeholder="0,00">
-
-        <label for="bas_entrada">Valor da entrada (R$):</label>
-        <input type="number" id="bas_entrada" step="0.01" placeholder="0,00">
-
-        <label for="bas_parcelas">Número de parcelas desejadas:</label>
-        <input type="number" id="bas_parcelas" placeholder="Ex: 5">
-
-        <button class="btn-acao" onclick="calcularBasico()">Simular Dívida</button>
-
-        <div id="bas_resultado"></div>
-    </section>
-
-    <section id="calc_multa" class="calc-box">
-        <h2>Calculadora de Multa Compensatória</h2>
-
-        <label for="mul_matricula">Valor da matrícula (R$):</label>
-        <input type="number" id="mul_matricula" step="0.01" placeholder="0,00">
-
-        <label for="mul_periodo">Cancelamento feito antes do início do período letivo?</label>
-        <select id="mul_periodo" onchange="alternarCamposMulta()">
-            <option value="s">Sim</option>
-            <option value="n">Não</option>
-        </select>
-
-        <div id="campos_depois_inicio" style="display: none;">
-            <label for="mul_parcela">Valor da parcela desse contrato (R$):</label>
-            <input type="number" id="mul_parcela" step="0.01" placeholder="0,00">
-
-            <label for="mul_faltantes">Número de parcelas FALTANTES:</label>
-            <input type="number" id="mul_faltantes" placeholder="0">
-
-            <label for="mul_atrasadas">Quantidade de parcelas ATRASADAS:</label>
-            <input type="number" id="mul_atrasadas" placeholder="0">
+        <div class="menu-navegacao">
+            <button class="btn-menu" onclick="abrirCalculadora('calc_financeira', this)">
+                <svg viewBox="0 0 24 24"><path d="M21 4H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                Cartão
+            </button>
+            <button class="btn-menu" onclick="abrirCalculadora('calc_basica', this)">
+                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                Dívida Simples
+            </button>
+            <button class="btn-menu" onclick="abrirCalculadora('calc_multa', this)">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                Multa Compensatória
+            </button>
         </div>
 
-        <button class="btn-acao" onclick="calcularMultaCompensatoria()">Calcular Multa</button>
+        <section id="calc_financeira" class="calc-box">
+            <div class="titulo-header">
+                <h2>Calculadora Financeira (Cartão)</h2>
+            </div>
+            
+            <div class="input-group">
+                <label for="fin_valor">Valor inicial (R$):</label>
+                <input type="number" id="fin_valor" min="0" step="0.01" placeholder="0,00">
+            </div>
 
-        <div id="mul_resultado"></div>
-    </section>
+            <div class="input-group">
+                <label for="fin_parcelas">Número de parcelas desejadas:</label>
+                <input type="number" id="fin_parcelas" min="0" placeholder="Ex: 10">
+            </div>
+
+            <button class="btn-acao" onclick="calcularFinanceiro()">Simular Cartão</button>
+            <div id="fin_resultado"></div>
+        </section>
+
+        <section id="calc_basica" class="calc-box">
+            <div class="titulo-header">
+                <h2>Calculadora Básica (Dívida)</h2>
+            </div>
+
+            <div class="input-group">
+                <label for="bas_divida">Valor da dívida (R$):</label>
+                <input type="number" id="bas_divida" min="0" step="0.01" placeholder="0,00">
+            </div>
+
+            <div class="input-group">
+                <label for="bas_entrada">Valor da entrada (R$):</label>
+                <input type="number" id="bas_entrada" min="0" step="0.01" placeholder="0,00">
+            </div>
+
+            <div class="input-group">
+                <label for="bas_parcelas">Número de parcelas desejadas:</label>
+                <input type="number" id="bas_parcelas" min="0" placeholder="Ex: 5">
+            </div>
+
+            <button class="btn-acao" onclick="calcularBasico()">Simular Dívida</button>
+            <div id="bas_resultado"></div>
+        </section>
+
+        <section id="calc_multa" class="calc-box">
+            <div class="titulo-header">
+                <h2>Multa Compensatória</h2>
+                <button class="btn-ajuda" onclick="abrirModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Como funciona?
+                </button>
+            </div>
+
+            <div class="input-group">
+                <label for="mul_matricula">Valor pago na taxa de matrícula (R$):</label>
+                <input type="number" id="mul_matricula" min="0" step="0.01" placeholder="0,00">
+            </div>
+
+            <div class="input-group">
+                <label for="mul_periodo">Cancelamento feito antes do início do período letivo?</label>
+                <select id="mul_periodo" onchange="alternarCamposMulta()">
+                    <option value="s">Sim</option>
+                    <option value="n">Não</option>
+                </select>
+            </div>
+
+            <div id="campos_depois_inicio" style="display: none;">
+                <div class="input-group">
+                    <label for="mul_parcela">Valor da parcela desse contrato (R$):</label>
+                    <input type="number" id="mul_parcela" min="0" step="0.01" placeholder="0,00">
+                </div>
+
+                <div class="input-group">
+                    <label for="mul_faltantes">Número de parcelas FALTANTES para encerrar o período:</label>
+                    <input type="number" id="mul_faltantes" min="0" placeholder="0">
+                </div>
+
+                <div class="input-group">
+                    <label for="mul_atrasadas">Quantidade de parcelas JÁ VENCIDAS ou DEVIDAS até hoje:</label>
+                    <input type="number" id="mul_atrasadas" min="0" placeholder="0">
+                </div>
+            </div>
+
+            <button class="btn-acao" onclick="calcularMultaCompensatoria()">Calcular Multa</button>
+            <div id="mul_resultado"></div>
+        </section>
+    </div>
+
+    <div id="modal_ajuda" class="modal" onclick="fecharModalExterno(event)">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Regras do Contrato (Cláusula 6.2.2)</h3>
+                <button class="btn-fechar" onclick="fecharModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Esta calculadora segue estritamente as determinações jurídicas da Cláusula 6.2.2 para o encerramento do vínculo contratual:</p>
+                
+                <h4>1. Antes do início das aulas (Inciso I)</h4>
+                <p>Se o cancelamento for solicitado até o dia útil anterior ao início do período letivo, aplica-se uma multa de <strong>20% exclusivamente sobre a taxa de matrícula</strong> paga. Os outros 80% são devolvidos ao aluno e nenhuma mensalidade futura pode ser cobrada.</p>
+
+                <h4>2. Após o início das aulas (Inciso II)</h4>
+                <p>Se as aulas já tiverem começado, o aluno deve quitar <strong>100% das parcelas já vencidas ou devidas</strong> até a data do pedido. Sobre as parcelas futuras que ainda iriam vencer no período letivo atual, aplica-se uma <strong>multa compensatória de 20%</strong>.</p>
+
+                <div class="alerta-modal">
+                    <h5>Atenção</h5>
+                    <p>O contrato proíbe aplicar a multa sobre o valor total acumulado do curso inteiro. O cálculo deve considerar apenas taxas isoladas ou frações do período letivo vigente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
         function abrirCalculadora(idCalculadora, botaoClicado) {
             document.getElementById('calc_financeira').style.display = 'none';
             document.getElementById('calc_basica').style.display = 'none';
             document.getElementById('calc_multa').style.display = 'none';
+
+            document.getElementById("fin_resultado").innerHTML = "";
+            document.getElementById("bas_resultado").innerHTML = "";
+            document.getElementById("mul_resultado").innerHTML = "";
 
             const botoes = document.querySelectorAll('.btn-menu');
             botoes.forEach(btn => btn.classList.remove('ativo'));
@@ -257,13 +480,28 @@
             divCampos.style.display = (periodo === "n") ? "block" : "none";
         }
 
+        /* FUNÇÕES DO POP-UP MODAL */
+        function abrirModal() {
+            document.getElementById("modal_ajuda").style.display = "flex";
+        }
+
+        function fecharModal() {
+            document.getElementById("modal_ajuda").style.display = "none";
+        }
+
+        function fecharModalExterno(event) {
+            if (event.target.id === "modal_ajuda") {
+                fecharModal();
+            }
+        }
+
         function calcularFinanceiro() {
             const valorInicial = parseFloat(document.getElementById("fin_valor").value) || 0;
             const numParcelas = parseInt(document.getElementById("fin_parcelas").value) || 0;
             const resultadoDiv = document.getElementById("fin_resultado");
 
             if (numParcelas > 12) {
-                resultadoDiv.innerHTML = "<p style='color: #dc2626; font-weight: bold; margin-top:15px;'>O número excede o total de parcelas permitidas (máximo 12).</p>";
+                resultadoDiv.innerHTML = "<p style='color: #dc2626; font-weight: bold; margin-top:15px; text-align:center;'>O número excede o total de parcelas permitidas (máximo 12).</p>";
                 return;
             }
 
@@ -276,17 +514,12 @@
 
             resultadoDiv.innerHTML = `
                 <div class="box-resultado">
-                    <h3>Resultados:</h3>
-                    <p><strong>Valor por parcela:</strong> R$ ${valorParcelaFinal.toFixed(2)}</p>
-                    <p><strong>Valor total pago:</strong> R$ ${valorTotalFinal.toFixed(2)}</p>
+                    <h3>Resumo da Simulação</h3>
+                    <p><span>Valor por parcela:</span> <span class="valor">R$ ${valorParcelaFinal.toFixed(2)}</span></p>
+                    <p><span>Valor total a pagar:</span> <span class="valor">R$ ${valorTotalFinal.toFixed(2)}</span></p>
                 </div>
             `;
         }
-
-        window.onload = function() {
-            const primeiroBotao = document.querySelector('.btn-menu');
-            abrirCalculadora('calc_financeira', primeiroBotao);
-        };
 
         function calcularBasico() {
             const divida = parseFloat(document.getElementById("bas_divida").value) || 0;
@@ -295,7 +528,7 @@
             const resultadoDiv = document.getElementById("bas_resultado");
 
             if (numParcelas > 10) {
-                resultadoDiv.innerHTML = "<p style='color: #dc2626; font-weight: bold; margin-top:15px;'>Número excede o total de parcelas permitidas (máximo 10).</p>";
+                resultadoDiv.innerHTML = "<p style='color: #dc2626; font-weight: bold; margin-top:15px; text-align:center;'>Número excede o total de parcelas permitidas (máximo 10).</p>";
                 return;
             }
 
@@ -304,9 +537,9 @@
 
             resultadoDiv.innerHTML = `
                 <div class="box-resultado">
-                    <h3>Resultados:</h3>
-                    <p><strong>O valor a parcelar é de:</strong> R$ ${valorAParcelar.toFixed(2)}</p>
-                    <p><strong>O valor por parcela é de:</strong> R$ ${valorFinal.toFixed(2)}</p>
+                    <h3>Resumo da Dívida</h3>
+                    <p><span>Valor a parcelar:</span> <span class="valor">R$ ${valorAParcelar.toFixed(2)}</span></p>
+                    <p><span>Valor por parcela:</span> <span class="valor">R$ ${valorFinal.toFixed(2)}</span></p>
                 </div>
             `;
         }
@@ -322,9 +555,9 @@
 
                 resultadoDiv.innerHTML = `
                     <div class="box-resultado">
-                        <h3>Resultados (Antes do Início):</h3>
-                        <p><strong>Multa rescisória:</strong> R$ ${valorMulta.toFixed(2)}</p>
-                        <p><strong>Valor a ser devolvido:</strong> R$ ${devolutiva.toFixed(2)}</p>
+                        <h3>Rescisão (Antes do Início Letivo)</h3>
+                        <p><span>Multa rescisória (20% da taxa):</span> <span class="valor">R$ ${valorMulta.toFixed(2)}</span></p>
+                        <p><span>Valor a ser devolvido (80% da taxa):</span> <span class="valor" style="color: #059669;">R$ ${devolutiva.toFixed(2)}</span></p>
                     </div>
                 `;
             } else {
@@ -339,14 +572,21 @@
 
                 resultadoDiv.innerHTML = `
                     <div class="box-resultado">
-                        <h3>Resultados (Após o Início):</h3>
-                        <p><strong>Parcelas vencidas (100%):</strong> R$ ${totalAtraso.toFixed(2)}</p>
-                        <p><strong>Multa sobre parcelas a vencer (20%):</strong> R$ ${multaRestantes.toFixed(2)}</p>
-                        <p><strong>Total a pagar:</strong> R$ ${totalAPagar.toFixed(2)}</p>
+                        <h3>Rescisão (Após o Início Letivo)</h3>
+                        <p><span>Parcelas vencidas/devidas (100%):</span> <span class="valor">R$ ${totalAtraso.toFixed(2)}</span></p>
+                        <p><span>Multa sobre parcelas a vencer (20%):</span> <span class="valor">R$ ${multaRestantes.toFixed(2)}</span></p>
+                        <p style="border-top: 1px dashed rgba(5, 150, 105, 0.3); padding-top: 12px; margin-top: 12px; font-weight: bold;">
+                            <span>Total a pagar à instituição:</span> <span class="valor" style="color: #b91c1c;">R$ ${totalAPagar.toFixed(2)}</span>
+                        </p>
                     </div>
                 `;
             }
         }
+
+        window.onload = function() {
+            const primeiroBotao = document.querySelector('.btn-menu');
+            abrirCalculadora('calc_financeira', primeiroBotao);
+        };
     </script>
 </body>
 </html>
